@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>FIDECHOW - Food & Grocery Delivery</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+scroll-behavior:smooth;
+}
+.cart-drawer{
+transition:0.3s ease;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 md:gap-0">
+<div>
+  <h1 class="text-3xl md:text-4xl font-bold text-emerald-600">THE FLAVOR AXIS</h1>
+  <p class="text-sm md:text-base text-gray-600 mt-1">demo website by Edefo Fidelis</p>
+</div>
+
+<div class="flex gap-6 items-center">
+<button onclick="toggleSiteMenu()" class="text-emerald-600 hover:text-emerald-700 font-medium">
+  Menu
+</button>
+<a href="#grocery" class="hover:text-emerald-700">Groceries</a>
+
+<button onclick="toggleCart()" class="bg-emerald-500 text-white px-4 py-2 rounded-lg">
+🛒 Cart <span id="cart-count">0</span>
+</button>
+</div>
+</div>
+<div id="siteMenu" class="hidden bg-white border-t border-gray-200 shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 py-3 grid gap-2 sm:grid-cols-5">
+    <a href="#grocery" onclick="toggleSiteMenu()" class="block rounded-xl px-4 py-3 text-gray-700 hover:bg-gray-100">Groceries</a>
+    <a href="#menu" onclick="toggleSiteMenu()" class="block rounded-xl px-4 py-3 text-gray-700 hover:bg-gray-100">Popular Meals</a>
+    <a href="#support" onclick="toggleSiteMenu()" class="block rounded-xl px-4 py-3 text-gray-700 hover:bg-gray-100">Contact Support</a>
+    <a href="#delivery" onclick="toggleSiteMenu()" class="block rounded-xl px-4 py-3 text-gray-700 hover:bg-gray-100">Delivery Option</a>
+    <a href="#profile" onclick="toggleSiteMenu()" class="block rounded-xl px-4 py-3 text-gray-700 hover:bg-gray-100">Profile</a>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="bg-emerald-400 text-white py-20">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<h2 class="text-5xl font-bold mb-4">
+Delicious Food & Fresh Groceries Delivered Fast
+</h2>
+
+<p class="text-xl mb-8">
+Order meals, groceries and essentials directly from THE FLAVOR AXIS and get them delivered to your doorstep in under 45 minutes.
+</p>
+
+<a href="#menu"
+class="bg-white text-emerald-600 px-8 py-4 rounded-xl font-bold">
+Order Now
+</a>
+</div>
+</section>
+
+<!-- FOOD MENU -->
+<section id="menu" class="py-16">
+<div class="max-w-7xl mx-auto px-6">
+
+<h2 class="text-3xl font-bold mb-8">Popular Meals</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+<div>
+  <img src="images/rice n.png"
+  class="rounded-xl h-100 w-full object-cover"/>
+
+  <h3 class="text-2xl font-semibold mt-4">Fried Rice & Chicken</h3>
+
+  <p class="text-gray-600">₦4,500</p>
+</div>
+<button onclick="addToCart('Fried Rice & Chicken',4500)"
+class="mt-6 bg-emerald-500 text-white px-5 py-2 rounded-lg">
+Add to Cart
+</button>
+</div>
+
+
+<div class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+<div>
+  <img src="images/spagetti.png"
+  class="rounded-xl h-100 w-full object-cover"/>
+
+  <h3 class="text-2xl font-semibold mt-4">Spagetti and Chicken Bowl</h3>
+
+  <p class="text-gray-600">₦3,000</p>
+</div>
+<button onclick="addToCart('Spagetti and Chicken Bowl',3000)"
+class="mt-6 bg-emerald-500 text-white px-5 py-2 rounded-lg">
+Add to Cart
+</button>
+</div>
+
+
+<div class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+<div>
+  <img src="images/akara.jpeg"
+  class="rounded-xl h-100 w-full object-cover"/>
+
+  <h3 class="text-2xl font-semibold mt-4">Akara and bread combo</h3>
+
+  <p class="text-gray-600">₦3,500</p>
+</div>
+<button onclick="addToCart('Akara and bread combo',3500)"
+class="mt-6 bg-emerald-500 text-white px-5 py-2 rounded-lg">
+Add to Cart
+</button>
+</div>
+
+
+<div class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+<div>
+  <img src="images/melon-removebg-preview.png"
+  class="rounded-xl h-100 w-full object-cover"/>
+  <h3 class="text-2xl font-semibold mt-4">Melon soup Bowl</h3>
+
+  <p class="text-gray-600">₦2,500</p>
+</div>
+<button onclick="addToCart('Melon soup Bowl',2500)"
+class="mt-6 bg-emerald-500 text-white px-5 py-2 rounded-lg">
+Add to Cart
+</button>
+</div>
+
+
+<div class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+<div>
+  <img src="images/okra-removebg-preview.png"
+  class="rounded-xl h-100 w-full object-cover"/>
+  <h3 class="text-2xl font-semibold mt-4">Okra Soup Bowl</h3>
+
+  <p class="text-gray-600">₦2,500</p>
+</div>
+<button onclick="addToCart('Okra Soup Bowl',2500)"
+class="mt-6 bg-emerald-500 text-white px-5 py-2 rounded-lg">
+Add to Cart
+</button>
+</div>
+
+
+<div class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+<div>
+  <img src="images/pap bread.jpeg"
+  class="rounded-xl h-100 w-full object-cover"/>
+  <h3 class="text-2xl font-semibold mt-4">Pap, Bread and Akara Combo</h3>
+
+  <p class="text-gray-600">₦4,500</p>
+</div>
+<button onclick="addToCart('Pap, Bread and Akara Combo',4500)"
+class="mt-6 bg-emerald-500 text-white px-5 py-2 rounded-lg">
+Add to Cart
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GROCERY SECTION -->
+<section id="grocery" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800">Groceries</h2>
+      <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+        Stock up on fresh essentials, staples, and pantry favorites with fast delivery.
+      </p>
+    </div>
+
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="shadow rounded-3xl overflow-hidden border border-gray-200 bg-white">
+        <img src="https://myfoodyshop.com/storage/app/public/item/item-697335a9839f6.png" alt="Rice 5kg" class="h-56 w-full object-cover" />
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Rice (5kg)</h3>
+          <p class="text-gray-600 mb-4">₦8,000</p>
+          <button onclick="addToCart('Rice 5kg',8000)" class="w-full bg-green-500 text-white px-4 py-3 rounded-xl">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="shadow rounded-3xl overflow-hidden border border-gray-200 bg-white">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKvj-ZPPhKWFCg_EOrLteDNQ4gc60eWTmYoA&s" alt="Eggs" class="h-56 w-full object-cover" />
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Eggs (12 pcs)</h3>
+          <p class="text-gray-600 mb-4">₦2,500</p>
+          <button onclick="addToCart('Eggs (12 pcs)',2500)" class="w-full bg-green-500 text-white px-4 py-3 rounded-xl">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="shadow rounded-3xl overflow-hidden border border-gray-200 bg-white">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROU3U133mBCcfFUmQD88Mkr6ToLyOyzTwEuw0WciQaKLx9lKBQ" alt="Tomatoes" class="h-56 w-full object-cover" />
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Tomatoes</h3>
+          <p class="text-gray-600 mb-4">₦1,200</p>
+          <button onclick="addToCart('Tomatoes',1200)" class="w-full bg-green-500 text-white px-4 py-3 rounded-xl">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="shadow rounded-3xl overflow-hidden border border-gray-200 bg-white">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0rSSb891eYLtRdpD2zgo6mo1C1UDAjKm2iA&s" alt="Bread" class="h-56 w-full object-cover" />
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Bread</h3>
+          <p class="text-gray-600 mb-4">₦1,000</p>
+          <button onclick="addToCart('Bread',1000)" class="w-full bg-green-500 text-white px-4 py-3 rounded-xl">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DELIVERY SECTION -->
+<section id="delivery" class="py-20 bg-gray-100">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold mb-4">
+        Fast Delivery Across Lagos
+      </h2>
+      <p class="text-lg text-gray-600">
+        We deliver food and groceries straight to your doorstep in under 45 minutes.
+      </p>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-3">
+      <div class="bg-white rounded-3xl border border-gray-200 p-6 text-center shadow-sm">
+        <p class="text-xl font-semibold mb-2">Gokada</p>
+        <p class="text-gray-600">Quick bike delivery for fast city orders.</p>
+      </div>
+      <div class="bg-white rounded-3xl border border-gray-200 p-6 text-center shadow-sm">
+        <p class="text-xl font-semibold mb-2">Kiwi</p>
+        <p class="text-gray-600">Reliable drivers ready to bring your groceries home.</p>
+      </div>
+      <div class="bg-white rounded-3xl border border-gray-200 p-6 text-center shadow-sm">
+        <p class="text-xl font-semibold mb-2">UPS</p>
+        <p class="text-gray-600">Trusted parcel delivery for larger items.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT SECTION -->
+<section id="support" class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-4">Contact Support</h2>
+    <p class="text-gray-600 mb-6">Need help? Reach out to our support team for order updates, refunds, or any service questions.</p>
+    <a href="mailto:support@flavoraxis.com" class="inline-block bg-emerald-500 text-white px-6 py-3 rounded-full">Email Support</a>
+  </div>
+</section>
+
+<!-- PROFILE SECTION -->
+<section id="profile" class="py-20 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold mb-4">Profile</h2>
+      <p class="text-gray-600">Manage your account, view your order history, and update delivery preferences in one place.</p>
+    </div>
+
+    <div class="mt-10">
+      <div class="inline-flex rounded-full bg-gray-100 p-1">
+        <button id="signInBtn" onclick="showProfileForm('signin')" class="px-5 py-2 rounded-full bg-emerald-500 text-white font-semibold">Sign In</button>
+        <button id="signUpBtn" onclick="showProfileForm('signup')" class="px-5 py-2 rounded-full text-gray-600 hover:text-emerald-700">Sign Up</button>
+      </div>
+
+      <div id="profileForms" class="mt-8 bg-white rounded-3xl border border-gray-200 p-8 shadow-sm">
+        <div id="signinForm">
+          <h3 class="text-xl font-semibold mb-4">Sign in to your account</h3>
+          <form onsubmit="submitProfile(event, 'signin')" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Email</label>
+              <input type="email" required class="mt-1 w-full rounded-xl border-gray-300 shadow-sm focus:border-emerald-400 focus:ring-emerald-400" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Password</label>
+              <input type="password" required class="mt-1 w-full rounded-xl border-gray-300 shadow-sm focus:border-emerald-400 focus:ring-emerald-400" placeholder="Enter password" />
+            </div>
+            <button type="submit" class="w-full bg-emerald-500 text-white px-5 py-3 rounded-xl font-semibold">Sign In</button>
+          </form>
+        </div>
+
+        <div id="signupForm" class="hidden">
+          <h3 class="text-xl font-semibold mb-4">Create a new account</h3>
+          <form onsubmit="submitProfile(event, 'signup')" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Name</label>
+              <input type="text" required class="mt-1 w-full rounded-xl border-gray-300 shadow-sm focus:border-emerald-400 focus:ring-emerald-400" placeholder="Your name" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Email</label>
+              <input type="email" required class="mt-1 w-full rounded-xl border-gray-300 shadow-sm focus:border-emerald-400 focus:ring-emerald-400" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Password</label>
+              <input type="password" required class="mt-1 w-full rounded-xl border-gray-300 shadow-sm focus:border-emerald-400 focus:ring-emerald-400" placeholder="Create password" />
+            </div>
+            <button type="submit" class="w-full bg-emerald-500 text-white px-5 py-3 rounded-xl font-semibold">Sign Up</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART DRAWER -->
+<div id="cartDrawer"
+class="cart-drawer fixed top-0 right-[-100%] h-full w-96 bg-white shadow-2xl p-6 z-50 overflow-y-auto">
+
+<div class="flex justify-between mb-6">
+<h2 class="text-2xl font-bold">Your Cart</h2>
+
+<button onclick="toggleCart()">✕</button>
+</div>
+
+<div id="cart-items"></div>
+
+<h3 class="mt-6 text-xl font-bold">
+Total: ₦<span id="cart-total">0</span>
+</h3>
+
+<button
+class="w-full mt-6 bg-emerald-500 text-white py-3 rounded-lg">
+Proceed to Checkout
+</button>
+
+</div>
+
+
+<script>
+
+let cart = []
+let cartId = 0
+
+function toggleCart(){
+  const drawer = document.getElementById("cartDrawer")
+
+  if(drawer.style.right === "0px"){
+    drawer.style.right = "-100%"
+  } else {
+    drawer.style.right = "0"
+  }
+}
+
+function addToCart(name, price){
+  cartId += 1
+  cart.push({id: cartId, name, price})
+  updateCart()
+}
+
+function removeFromCart(id){
+  cart = cart.filter(item => item.id !== id)
+  updateCart()
+}
+
+function updateCart(){
+  const cartItems = document.getElementById("cart-items")
+  const cartCount = document.getElementById("cart-count")
+  const cartTotal = document.getElementById("cart-total")
+
+  cartItems.innerHTML = ""
+  let total = 0
+
+  if(cart.length === 0){
+    cartItems.innerHTML = `
+      <div class="py-6 text-center text-gray-500">
+        Your cart is empty.
+      </div>
+    `
+  }
+
+  cart.forEach(item => {
+    total += item.price
+    cartItems.innerHTML += `
+      <div class="border-b py-4 flex justify-between items-center gap-3">
+        <div>
+          <p class="font-medium">${item.name}</p>
+          <p class="text-sm text-gray-500">₦${item.price}</p>
+        </div>
+        <button onclick="removeFromCart(${item.id})" class="text-sm text-red-600 hover:text-red-800">
+          Remove
+        </button>
+      </div>
+    `
+  })
+
+  cartCount.innerText = cart.length
+  cartTotal.innerText = total.toLocaleString()
+}
+
+function toggleSiteMenu(){
+  const menu = document.getElementById("siteMenu")
+  menu.classList.toggle("hidden")
+}
+
+function showProfileForm(type){
+  const signInForm = document.getElementById("signinForm")
+  const signUpForm = document.getElementById("signupForm")
+  const signInBtn = document.getElementById("signInBtn")
+  const signUpBtn = document.getElementById("signUpBtn")
+
+  if(type === 'signup'){
+    signInForm.classList.add('hidden')
+    signUpForm.classList.remove('hidden')
+    signInBtn.classList.remove('bg-emerald-500', 'text-white')
+    signInBtn.classList.add('text-gray-600')
+    signUpBtn.classList.add('bg-emerald-500', 'text-white')
+    signUpBtn.classList.remove('text-gray-600')
+  } else {
+    signUpForm.classList.add('hidden')
+    signInForm.classList.remove('hidden')
+    signUpBtn.classList.remove('bg-emerald-500', 'text-white')
+    signUpBtn.classList.add('text-gray-600')
+    signInBtn.classList.add('bg-emerald-500', 'text-white')
+    signInBtn.classList.remove('text-gray-600')
+  }
+}
+
+function submitProfile(event, action){
+  event.preventDefault()
+  alert(`${action === 'signin' ? 'Signed in' : 'Signed up'} successfully!`)
+}
+
+</script>
+
+</body>
+</html>
